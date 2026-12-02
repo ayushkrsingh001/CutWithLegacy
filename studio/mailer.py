@@ -60,7 +60,7 @@ def _html(title: str, intro: str, button: str, link: str, outro: str, logo_src: 
   </table></td></tr></table></body></html>"""
 
 
-def preview(title="Confirm your email", intro="Thanks for joining PeakCut. Confirm this is your email address to start clipping.",
+def preview(title="Confirm your email", intro="Thanks for joining Cut With Legacy. Confirm this is your email address to start clipping.",
             button="Confirm my email", link=None, outro="The link works for 3 days. If you didn't sign up, you can ignore this email.") -> str:
     """The same email for viewing in a browser: the logo is inlined so it shows without an email app."""
     import base64
@@ -74,11 +74,11 @@ def send(to: str, subject: str, title: str, intro: str, button: str, link: str, 
         if config.HTTPS:      # a real site: a sign-in link must never sit in a log file
             log.warning("Email not set up, so nothing was sent: %s", subject)
         else:                 # on your own computer the link is printed so you can use it
-            print(f"[PeakCut mail] {subject} for {to}: {link}", flush=True)
+            print(f"[Cut With Legacy mail] {subject} for {to}: {link}", flush=True)
         return False
     msg = EmailMessage()
     name, addr = parseaddr(config.MAIL_FROM)
-    msg["From"] = formataddr((name or "PeakCut", addr))
+    msg["From"] = formataddr((name or "Cut With Legacy", addr))
     msg["To"] = to
     msg["Subject"] = subject
     msg["Message-ID"] = make_msgid(domain=addr.split("@")[-1] if "@" in addr else None)
@@ -86,7 +86,7 @@ def send(to: str, subject: str, title: str, intro: str, button: str, link: str, 
     msg.add_alternative(_html(title, intro, button, link, outro), subtype="html")
     if LOGO.is_file():   # the logo travels inside the email, so it shows without loading anything from the web
         msg.get_payload()[1].add_related(LOGO.read_bytes(), maintype="image", subtype="png", cid=f"<{LOGO_CID}>",
-                                         filename="peakcut.png", disposition="inline")
+                                         filename="cutwithlegacy.png", disposition="inline")
 
     def work():
         try:
@@ -103,7 +103,7 @@ def send(to: str, subject: str, title: str, intro: str, button: str, link: str, 
                     s.send_message(msg)
         except Exception as e:  # noqa: BLE001
             log.error("Could not send %r to %s: %s", subject, to, e)
-            print(f"[PeakCut mail] could not send {subject!r} to {to}: {e}", flush=True)
+            print(f"[Cut With Legacy mail] could not send {subject!r} to {to}: {e}", flush=True)
 
     threading.Thread(target=work, daemon=True).start()
     return True

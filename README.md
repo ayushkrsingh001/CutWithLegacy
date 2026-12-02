@@ -196,13 +196,18 @@ Cut-With-Legacy/
 │   ├── 📄 auth.html               # Sign-in, sign-up & Google OAuth portal
 │   ├── 📄 admin.html              # Server admin metrics & account management dashboard
 │   ├── 📁 brand/                  # Vector logos, SVGs, favicon & sample preview assets
-│   └── 📄 ascii.js                # Interactive lightweight background canvas animation
-├── 📁 deploy/                     # Production Deployment Assets
-│   ├── 🐳 Dockerfile              # Multi-stage production container build
-│   ├── 🐳 docker-compose.yml      # Caddy (HTTPS) + PostgreSQL + Studio app bundle
+│   ├── 📄 ascii.js                # Interactive lightweight background canvas animation
+│   └── 📄 gradient-ascii.js       # Gradient ASCII field background animation
+├── 📁 deploy/                     # Production Deployment Configs
+│   ├── 📄 Caddyfile               # Caddy HTTPS reverse-proxy configuration
+│   ├── 📄 Caddyfile.origin        # Caddy config for Cloudflare origin certs
+│   ├── 📄 docker-compose.traefik.yml # Traefik reverse-proxy compose override
+│   ├── 📄 nginx-peakcut.conf      # Nginx virtual host config
 │   └── 📁 gpu/                    # Dedicated NVIDIA CUDA ASR worker Dockerfile
 ├── 📁 tests/                      # Automated Test Suite (runs in throwaway sandbox)
 │   └── 🐍 run.py                  # Permission, load, and queue verification suite
+├── 🐳 Dockerfile                  # Production container build
+├── 🐳 docker-compose.yml          # Caddy (HTTPS) + PostgreSQL + Studio app bundle
 ├── 📄 .env.example                # Documented configuration parameters template
 ├── 📄 requirements.txt            # Python dependencies
 └── 📄 README.md                   # You are here
@@ -218,8 +223,8 @@ Cut-With-Legacy/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/cut-with-legacy.git
-cd cut-with-legacy
+git clone https://github.com/ayushkrsingh001/CutWithLegacy.git
+cd CutWithLegacy
 ```
 
 ### 2. Set Up Virtual Environment & Dependencies
